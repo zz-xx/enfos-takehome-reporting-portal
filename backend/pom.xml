@@ -30,6 +30,18 @@
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 
+		<!--
+			Interactive API documentation at /swagger-ui.html, generated from the controllers.
+			Version pinned explicitly because Spring Boot's parent POM manages only Spring's own
+			dependencies. The 3.x line is the one that targets Spring Framework 7 / Boot 4; the
+			widely-referenced 2.8.x releases target Boot 3 and will not work here.
+		-->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.1.0</version>
+		</dependency>
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
