@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchReportPage, fetchReports } from '../lib/api';
 import type { ReportEnvelope, ReportRow } from '../lib/types';
 
@@ -44,6 +44,10 @@ export function useReportRows<T extends ReportRow>(reportId: string, query: stri
     getNextPageParam: (lastPage: ReportEnvelope<T>) =>
       lastPage.meta.hasNext ? lastPage.meta.page + 1 : undefined,
     staleTime: 30_000,
+    // Keep the previous term's rows on screen while the new ones load. Without this, every
+    // debounced keystroke is a brand-new query key, so `data` is briefly undefined and the table
+    // collapses to a skeleton and back on each letter typed.
+    placeholderData: keepPreviousData,
   });
 
   const rows = useMemo(
