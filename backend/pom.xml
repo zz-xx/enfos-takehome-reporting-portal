@@ -71,6 +71,73 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+
+			<!--
+				Attach Mockito explicitly as a Java agent. Without this it self-attaches at runtime
+				and warns that doing so will stop working on future JDKs.
+
+				`@{argLine}` is late replacement: it expands to whatever JaCoCo's prepare-agent goal
+				put in the argLine property, so the coverage agent survives rather than being
+				overwritten by this configuration.
+			-->
+			<!-- Resolves ${org.mockito:mockito-core:jar} to the jar's path for surefire below. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>resolve-dependency-paths</id>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+				</configuration>
+			</plugin>
+
+			<!--
+				Test coverage reporting. Configuration only - no application code depends on it.
+				`mvnw test` writes an HTML report to target/site/jacoco/index.html.
+
+				Records and enums are excluded from the metrics: they are almost entirely compiler-
+				generated members (equals/hashCode/toString/values), so counting them inflates the
+				numbers without saying anything about how well the logic is exercised.
+			-->
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.15</version>
+				<configuration>
+					<excludes>
+						<exclude>com/enfos/takehome/reporting/domain/**</exclude>
+						<exclude>com/enfos/takehome/reporting/dto/**</exclude>
+						<exclude>com/enfos/takehome/reporting/config/**</exclude>
+						<exclude>com/enfos/takehome/reporting/ReportingApplication.class</exclude>
+					</excludes>
+				</configuration>
+				<executions>
+					<execution>
+						<id>prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>report</id>
+						<phase>test</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
 
