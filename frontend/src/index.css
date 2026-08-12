@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens.
+
+   The raw palette lives in plain CSS custom properties so it can be swapped at
+   runtime, and `@theme inline` maps Tailwind's colour utilities onto those
+   variables rather than copying their values. The practical consequence is that
+   components write `bg-surface text-ink` and never mention the theme at all —
+   adding dark mode costs one extra block of variables instead of a second pass
+   over every component.
+
+   Three states are handled, not two: an explicit choice stamps
+   `data-theme` on <html>, while the default "system" setting stamps nothing and
+   only `prefers-color-scheme` distinguishes light from dark.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --ground: #edf1f7;
+  --surface: #ffffff;
+  --surface-2: #f6f8fc;
+  --surface-hover: #f2f6fd;
+  --border: #dce4ef;
+  --border-strong: #bfcbdd;
+  --ink: #0d1526;
+  --muted: #51607a;
+  --faint: #8494ac;
+  --accent: #3352cc;
+  --accent-soft: #e3e9fc;
+
+  --good: #15764a;
+  --good-bg: #e1f2e9;
+  --warn: #a9660d;
+  --warn-bg: #fbeed9;
+  --info: #2e5fa3;
+  --info-bg: #e4ecfa;
+  --neutral: #5c6b85;
+  --neutral-bg: #e9edf4;
+
+  --track: #e0e7f1;
+  --shadow-card: 0 1px 2px rgba(13, 21, 38, 0.05), 0 1px 3px rgba(13, 21, 38, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ground: #070b14;
+    --surface: #10182a;
+    --surface-2: #172034;
+    --surface-hover: #1b2540;
+    --border: #23304a;
+    --border-strong: #354563;
+    --ink: #e9eef8;
+    --muted: #93a3c0;
+    --faint: #647290;
+    --accent: #8aa6ff;
+    --accent-soft: #16213d;
+
+    --good: #4fd494;
+    --good-bg: #0e2a1e;
+    --warn: #eaae55;
+    --warn-bg: #2e2410;
+    --info: #85aeeb;
+    --info-bg: #142138;
+    --neutral: #93a3c0;
+    --neutral-bg: #1a2438;
+
+    --track: #202b44;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme='dark'] {
+  --ground: #070b14;
+  --surface: #10182a;
+  --surface-2: #172034;
+  --surface-hover: #1b2540;
+  --border: #23304a;
+  --border-strong: #354563;
+  --ink: #e9eef8;
+  --muted: #93a3c0;
+  --faint: #647290;
+  --accent: #8aa6ff;
+  --accent-soft: #16213d;
+
+  --good: #4fd494;
+  --good-bg: #0e2a1e;
+  --warn: #eaae55;
+  --warn-bg: #2e2410;
+  --info: #85aeeb;
+  --info-bg: #142138;
+  --neutral: #93a3c0;
+  --neutral-bg: #1a2438;
+
+  --track: #202b44;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-neutral: var(--neutral);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-track: var(--track);
+
+  --font-sans: ui-sans-serif, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', 'Roboto Mono', Consolas,
+    'Liberation Mono', monospace;
+
+  --radius-card: 5px;
+  --shadow-card: var(--shadow-card);
+}
+
+/* ------------------------------- base ------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* The artifact host and the browser both paint behind the app; setting this
+     explicitly stops a light strip appearing under an overscroll in dark mode. */
+  background: var(--ground);
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One focus treatment for the whole app, so nothing is ever unreachable by
+   keyboard without a visible indicator. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Avatar tints. Components set only `--avatar-hue`; lightness and chroma are
+   resolved here so the tiles re-theme along with everything else, and no row
+   component needs to know which theme is active. */
+.avatar-tint {
+  background: oklch(0.93 0.03 var(--avatar-hue));
+  color: oklch(0.42 0.055 var(--avatar-hue));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .avatar-tint {
+    background: oklch(0.32 0.045 var(--avatar-hue));
+    color: oklch(0.84 0.05 var(--avatar-hue));
+  }
+}
+
+:root[data-theme='dark'] .avatar-tint {
+  background: oklch(0.32 0.045 var(--avatar-hue));
+  color: oklch(0.84 0.05 var(--avatar-hue));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
