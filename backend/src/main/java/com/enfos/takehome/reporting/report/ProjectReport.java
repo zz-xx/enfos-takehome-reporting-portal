@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * The Projects report — "Active & past work".
+ * The Projects report — "Active &amp; past work".
  *
  * <p>Reads from all four repositories, because a project row resolves references in three
  * directions: its lead department, its owner, and its team.

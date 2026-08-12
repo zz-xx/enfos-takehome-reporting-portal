@@ -1,0 +1,16 @@
+# node_modules is the important one. Without it, `COPY . .` ships the host's
+# tree into the context — slow, and worse, it can overwrite the Linux-native
+# binaries `npm ci` just installed with Windows ones, which fails at build time
+# in a thoroughly confusing way.
+
+node_modules/
+dist/
+
+.git/
+.gitignore
+
+# Editors
+.idea/
+.vscode/
+
+*.md

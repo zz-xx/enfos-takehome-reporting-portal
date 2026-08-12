@@ -16,9 +16,10 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': { target: 'http://localhost:8080', changeOrigin: true },
-      // Handy while developing: the API console is reachable from the dev server too.
+      // The footer links to these, so they must resolve from the dev server as well as from nginx.
       '/v3/api-docs': { target: 'http://localhost:8080', changeOrigin: true },
       '/swagger-ui': { target: 'http://localhost:8080', changeOrigin: true },
+      '/actuator': { target: 'http://localhost:8080', changeOrigin: true },
     },
   },
 });

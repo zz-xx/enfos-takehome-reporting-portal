@@ -1,0 +1,21 @@
+# Keep the build context to what the image actually needs. Everything here
+# would otherwise be uploaded to the daemon on every build.
+#
+# Note that .mvn/ is NOT excluded: the wrapper needs
+# .mvn/wrapper/maven-wrapper.properties to know which Maven to download.
+
+target/
+!target/*.jar
+
+.git/
+.gitignore
+.gitattributes
+
+# Editors
+.idea/
+.vscode/
+*.iml
+
+# Docs and local notes — not needed to compile or run
+*.md
+HELP.md

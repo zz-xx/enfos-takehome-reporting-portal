@@ -110,6 +110,30 @@
 				generated members (equals/hashCode/toString/values), so counting them inflates the
 				numbers without saying anything about how well the logic is exercised.
 			-->
+			<!--
+				API documentation for the Java itself, generated on demand with
+				`mvnw javadoc:javadoc` (output: target/reports/apidocs/index.html).
+
+				Deliberately NOT bound to a lifecycle phase: nothing about building or running the
+				app needs it, and binding it would slow every build and the Docker image for a
+				report most reviewers will not open. The interactive API reference that *is* worth
+				browsing is Swagger UI, which the running app serves.
+
+				`all,-missing` keeps the checks that catch genuine defects — malformed HTML, broken
+				@link references — while suppressing "no comment" noise from record compact
+				constructors and self-evident accessors. The syntax check is what caught an
+				unescaped ampersand that made the whole report fail to generate.
+			-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<configuration>
+					<doclint>all,-missing</doclint>
+					<notimestamp>true</notimestamp>
+					<quiet>true</quiet>
+				</configuration>
+			</plugin>
+
 			<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>

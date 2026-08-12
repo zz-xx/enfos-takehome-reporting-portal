@@ -1,0 +1,51 @@
+# Brings up the whole stack from a clean checkout:
+#
+#     docker compose up --build
+#
+# Requires Docker Desktop only. There is no `version:` key here; it is obsolete in Compose v2.
+
+name: enfos-reporting-portal
+
+services:
+  # ---------------------------------------------------------------------------
+  # Spring Boot API. Generates its dataset in memory at startup, so there is
+  # nothing to persist, seed, or sequence — no volumes and no database service.
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+    image: enfos-reporting-backend:latest
+    container_name: enfos-backend
+    # Published even though nginx proxies to it, so a reviewer can open Swagger
+    # UI directly and so a proxy failure is trivial to isolate.
+    ports:
+      - "8080:8080"
+    environment:
+      # Sizes are configuration rather than constants; override to demo a
+      # different scale without touching code.
+      APP_DATA_USERS: 750
+      APP_DATA_DEPARTMENTS: 18
+      APP_DATA_PROJECTS: 120
+    # The healthcheck itself lives in backend/Dockerfile, so there is one
+    # definition rather than two that can drift. Compose reads it from the image.
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # nginx serving the built React bundle, and reverse-proxying the backend so
+  # the browser only ever talks to one origin. See frontend/nginx.conf.
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+    image: enfos-reporting-frontend:latest
+    container_name: enfos-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        # `service_healthy`, not a bare `depends_on`. nginx resolves the
+        # `backend` hostname at startup and exits with "host not found in
+        # upstream" if it is not yet reachable — and the container exists well
+        # before Spring is listening, so waiting for "started" would still race.
+        condition: service_healthy
+    restart: unless-stopped

@@ -27,7 +27,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const current = reportId ? (reports?.find((r) => r.id === reportId)?.name ?? reportId) : null;
 
   return (
-    <>
+    // Column flex at full viewport height, so the footer is pushed to the bottom on short pages
+    // rather than the last panel running into the viewport edge with nothing after it.
+    // Deliberately no overflow here: an overflow ancestor would become a scroll container and
+    // detach the table's sticky header from the viewport.
+    <div className="flex min-h-screen flex-col">
       {/* The height sits on <header> so its 1px bottom border is *inside* --appbar-h. With the
           height on the inner div instead, the bar occupies 61px while the table's sticky header
           offsets by 60px, leaving a sliver of the row above showing through it. */}
@@ -74,7 +78,54 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1180px] px-[22px]">{children}</main>
-    </>
+      <main className="mx-auto w-full max-w-[1180px] flex-1 px-[22px] pb-10">{children}</main>
+
+      <Footer />
+    </div>
+  );
+}
+
+/**
+ * Closes the page off, and points a reviewer at the parts of the running system that are not the UI.
+ *
+ * The API console and health endpoint are served by the backend, so these are plain anchors rather
+ * than router links — they leave the single-page app. Vite proxies both paths in development, and
+ * nginx will do the same in the container.
+ */
+function Footer() {
+  return (
+    <footer className="mt-6 border-t border-border bg-surface-2">
+      <div
+        className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-5 gap-y-2
+                   px-[22px] py-[15px] text-[12px] text-faint"
+      >
+        <span>Enfos Take&#8209;Home &middot; Reporting Portal</span>
+        <span className="hidden flex-1 sm:block" />
+        <a
+          href="/swagger-ui.html"
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-[3px] hover:text-accent hover:underline"
+        >
+          API docs
+        </a>
+        <a
+          href="/v3/api-docs"
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-[3px] hover:text-accent hover:underline"
+        >
+          OpenAPI
+        </a>
+        <a
+          href="/actuator/health"
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-[3px] hover:text-accent hover:underline"
+        >
+          Health
+        </a>
+      </div>
+    </footer>
   );
 }
