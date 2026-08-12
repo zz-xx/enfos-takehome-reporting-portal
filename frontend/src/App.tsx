@@ -9,8 +9,8 @@ import { ReportDetailPage } from './routes/ReportDetailPage';
  * Routes are real URLs, not view state.
  *
  * That is what makes the browser back button work, lets a report be linked to or refreshed without
- * losing your place, and means the specification's "navigate back to the landing page" is satisfied
- * by two independent mechanisms rather than one bespoke control.
+ * losing your place, and means getting back to the landing page does not depend on a single bespoke
+ * control.
  */
 export function App() {
   return (

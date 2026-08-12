@@ -33,10 +33,10 @@ import java.util.concurrent.TimeUnit;
  * filtering, no pagination arithmetic, or data access is done here. This keeps the core logic testable
  * without a servlet container and keeps this class readable at a glance.
  *
- * <h2>One handler, three required endpoints</h2>
+ * <h2>One handler, every report</h2>
  * {@code GET /api/reports/{reportId}} serves {@code /api/reports/users},
- * {@code /api/reports/departments} and {@code /api/reports/projects} exactly as the specification
- * requires, while remaining a single method. It is also the more REST-correct shape:
+ * {@code /api/reports/departments} and {@code /api/reports/projects} from a single method, and
+ * would serve a fourth report without an edit here. It is also the more REST-correct shape:
  * {@code /api/reports} is a collection and each report is a member of it. The cost is that an
  * unknown id must produce a clean 404 rather than an empty 200 — handled by
  * {@link GlobalExceptionHandler}.

@@ -14,9 +14,9 @@ export interface MiniBarItem {
  * A compact ranked bar list.
  *
  * Every bar carries its own name and value as text, so identity never depends on colour — which is
- * what makes it safe to tint bars by semantic tone here. The earlier stacked-bar idea failed
- * exactly this test: adjacent segments in a stack have no labels of their own, so they must be
- * distinguishable by colour alone, and four status hues could not reliably be.
+ * what makes it safe to tint bars by semantic tone here. A stacked bar fails exactly this test:
+ * adjacent segments in a stack have no labels of their own, so they must be distinguishable by
+ * colour alone, and four status hues cannot reliably be.
  *
  * A single series needs no legend; the panel title names it.
  */

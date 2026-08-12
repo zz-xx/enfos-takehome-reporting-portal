@@ -143,8 +143,8 @@
 }
 
 html {
-  /* The artifact host and the browser both paint behind the app; setting this
-     explicitly stops a light strip appearing under an overscroll in dark mode. */
+  /* The browser paints behind the app; setting this explicitly stops a light
+     strip appearing under an overscroll in dark mode. */
   background: var(--ground);
 }
 

@@ -6,10 +6,9 @@ import java.util.List;
 /**
  * Landing-page metadata for one report — what the report picker renders as a card.
  *
- * <p>{@code rowCount} and {@code lastUpdated} are not required by the specification, but §2 of the
- * assessment suggests surfacing "a name, a short description, and when it was last updated". They
- * also give the landing-page search something meaningful to filter against; three bare names would
- * make that feature look pointless.
+ * <p>{@code rowCount} and {@code lastUpdated} answer the two questions a reader has before opening
+ * a report — how much is in it, and whether it is current. They also give the landing-page search
+ * something meaningful to filter against.
  *
  * @param id          URL segment identifying the report, e.g. {@code "users"}
  * @param name        display title

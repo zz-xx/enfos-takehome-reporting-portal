@@ -6,8 +6,9 @@ import java.util.Objects;
 /**
  * A person in the system.
  *
- * <p>Corresponds to the {@code app_user} table in the design document's schema — named
- * {@code app_user} there because {@code USER} is a reserved word in most SQL dialects.
+ * <p>Corresponds to an {@code app_user} table in the relational schema this model mirrors — named
+ * {@code app_user} rather than {@code user} because {@code USER} is a reserved word in most SQL
+ * dialects.
  *
  * <p>Each user has exactly <strong>one home department</strong>. That is a deliberate modelling
  * decision, not a simplification: multi-department membership would make the sum of every

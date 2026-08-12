@@ -14,9 +14,9 @@ const PROJECT_SNAPSHOT_SIZE = 200;
  * The insight band between the summary strip and the report list.
  *
  * <h3>What these are allowed to show</h3>
- * Every panel here must show something the report cards below <em>cannot</em>. Charting a report's
- * status breakdown was the earlier mistake: those figures are already on its card, so the chart
- * restated what the reader could already see and simply pushed the list down the page.
+ * Every panel here must show something the report cards below <em>cannot</em>. A report's status
+ * breakdown does not qualify: those figures are already on its card, so charting them would restate
+ * what the reader can already see and push the list further down the page.
  *
  * These three all read row-level data, which no card carries:
  *

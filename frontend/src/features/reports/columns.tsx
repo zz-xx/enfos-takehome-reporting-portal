@@ -45,9 +45,9 @@ export interface ReportTableConfig<T> {
  * Tailwind generates only the classes it can find as literal text in the source, so these must be
  * written out rather than assembled from a breakpoint variable.
  *
- * A caveat worth knowing, since it costs an afternoon to rediscover: that scan is plain text
- * extraction and it **does not skip comments**. Writing an example class name in a docblock is
- * enough to emit a rule for it, so this comment deliberately describes the breakpoints in prose.
+ * That scan is plain text extraction and it **does not skip comments**: writing an example class
+ * name in a docblock is enough to emit a rule for it, so this comment deliberately describes the
+ * breakpoints in prose.
  *
  * The thresholds follow Tailwind's own scale rather than bespoke pixel values — idiomatic, and a
  * better spread for tables of eight or nine columns than tighter custom stops would give:

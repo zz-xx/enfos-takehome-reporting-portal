@@ -5,18 +5,18 @@ import java.util.Objects;
 /**
  * An organisational unit.
  *
- * <p>Corresponds to the {@code department} table in the design document's schema. Note that
- * {@code employeeCount} is deliberately <em>not</em> a field here: it is derived at request time by
- * counting users whose home department is this one. Storing it would create a second copy of a fact
- * that already exists in the user data, and the two would eventually disagree.
+ * <p>Corresponds to a {@code department} table in the relational schema this model mirrors. Note
+ * that {@code employeeCount} is deliberately <em>not</em> a field here: it is derived at request
+ * time by counting users whose home department is this one. Storing it would create a second copy
+ * of a fact that already exists in the user data, and the two would eventually disagree.
  *
  * @param departmentId stable identifier, e.g. {@code "DEP-001"}
  * @param name         display name, unique across departments
  * @param location     primary office location
  * @param costCenter   finance cost-centre code
  * @param managerId    id of the {@link User} who manages this department; {@code null} only during
- *                     generation, before managers are back-filled (see the circular foreign key
- *                     between department and user described in the design document)
+ *                     generation, before managers are back-filled — department and user reference
+ *                     each other, so one of the two has to be resolved on a second pass
  */
 public record Department(
         String departmentId,

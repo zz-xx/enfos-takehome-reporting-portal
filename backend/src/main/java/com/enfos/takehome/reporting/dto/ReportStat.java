@@ -13,9 +13,8 @@ import java.util.Objects;
  * <p>{@code value} is a string rather than a number so a report can express a composite figure
  * such as {@code "Engineering · 143"} without a second field or a second endpoint.
  *
- * <p>Note that these are landing-page <em>context</em>, not analytics. A report remains one
- * browsable table of records; §2 of the assessment explicitly invites surfacing useful context
- * per report.
+ * <p>These are landing-page <em>context</em>, not analytics: a report remains one browsable table
+ * of records, and these figures only help a reader choose which one to open.
  *
  * @param label short caption, e.g. {@code "On leave"}
  * @param value the figure as displayed, e.g. {@code "54"} or {@code "Engineering · 143"}

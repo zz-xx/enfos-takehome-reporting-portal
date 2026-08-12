@@ -56,7 +56,7 @@ class ReportIntegrationTest {
     }
 
     @Test
-    @DisplayName("all three reports are registered with their spec descriptions")
+    @DisplayName("all three reports are registered with their descriptions")
     void reportsAreRegistered() {
         List<ReportSummary> summaries = reportService.listReports();
 
@@ -172,7 +172,7 @@ class ReportIntegrationTest {
     void searchMatchesTheDeclaredFields() {
         UserRow someone = this.<UserRow>allRowsOf("users").get(17);
 
-        // Email is searchable even though the requirement only says "by name".
+        // Email is searchable too, not just the name.
         ReportEnvelope<?> byEmail = reportService.fetchPage("users", someone.email(), 0, 10);
         assertThat(byEmail.meta().total()).isEqualTo(1);
         assertThat(byEmail.data()).singleElement().isEqualTo(someone);

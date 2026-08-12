@@ -116,8 +116,8 @@
 
 				Deliberately NOT bound to a lifecycle phase: nothing about building or running the
 				app needs it, and binding it would slow every build and the Docker image for a
-				report most reviewers will not open. The interactive API reference that *is* worth
-				browsing is Swagger UI, which the running app serves.
+				report that is only read on demand. The interactive API reference is Swagger UI,
+				which the running app serves.
 
 				`all,-missing` keeps the checks that catch genuine defects — malformed HTML, broken
 				@link references — while suppressing "no comment" noise from record compact

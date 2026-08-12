@@ -5,8 +5,8 @@ import { useReports } from '../../hooks/useReports';
 /**
  * The frame every page renders inside.
  *
- * Getting back to the landing page is covered three independent ways, because it is an explicit
- * requirement and one mechanism is not enough:
+ * Getting back to the landing page is covered three independent ways, because one mechanism is not
+ * enough:
  *
  *  1. the wordmark is a link home, which is where people reflexively click;
  *  2. the "Reporting" crumb is a link whenever a report is open;
@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Closes the page off, and points a reviewer at the parts of the running system that are not the UI.
+ * Closes the page off, and links to the parts of the running system that are not the UI.
  *
  * The API console and health endpoint are served by the backend, so these are plain anchors rather
  * than router links — they leave the single-page app. Vite proxies both paths in development, and

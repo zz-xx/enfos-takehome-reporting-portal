@@ -20,8 +20,8 @@ import java.time.LocalDate;
  * @param name         full name
  * @param email        work email address
  * @param role         job title
- * @param department   resolved name of the user's home department (added beyond the required
- *                     columns, so the org relationships are visible in this report)
+ * @param department   resolved name of the user's home department, so the org relationships are
+ *                     visible from this report
  * @param status       employment status
  * @param createdDate  record creation date, ISO-8601
  * @param projectCount how many projects the user is staffed on (derived from the join table)

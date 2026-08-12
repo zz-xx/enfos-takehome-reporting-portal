@@ -66,8 +66,7 @@ public interface ReportDefinition<T, R> {
      *
      * <p>Returning the full list is correct <em>because</em> the data is already in memory —
      * filtering and slicing a Java list costs nothing. Backed by a real database this signature
-     * would have to change to push the {@code WHERE} and {@code LIMIT} into SQL; see the design
-     * document's analysis of that trade-off.
+     * would have to change to push the {@code WHERE} and {@code LIMIT} into SQL.
      *
      * @return every row, in stable display order
      */

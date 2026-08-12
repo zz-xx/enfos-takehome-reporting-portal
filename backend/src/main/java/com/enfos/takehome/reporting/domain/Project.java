@@ -6,10 +6,10 @@ import java.util.Objects;
 /**
  * A unit of work, active or historical.
  *
- * <p>Corresponds to the {@code project} table in the design document's schema.
+ * <p>Corresponds to a {@code project} table in the relational schema this model mirrors.
  *
  * <p>A project has one <em>lead</em> department (the owning cost centre, which is what the
- * Projects report's required "Department" column shows) but may in practice involve people from
+ * Projects report's "Department" column shows) but may in practice involve people from
  * several departments. That second, many-to-many relationship is not stored — it is derived from
  * the home departments of the project's members, which keeps it consistent by construction.
  *

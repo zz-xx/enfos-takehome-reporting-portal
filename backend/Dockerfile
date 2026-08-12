@@ -57,7 +57,10 @@ EXPOSE 8080
 # wget prefers the ::1 that localhost also resolves to. The JVM happens to bind
 # dual-stack so this one would work either way, but relying on that is a
 # needless dependency on a default.
-HEALTHCHECK --interval=10s --timeout=3s --start-period=40s --retries=6 \
+# start-interval polls every 2s during startup so the frontend's
+# `depends_on: service_healthy` releases as soon as Spring is actually up,
+# then drops to 30s so the check is not a recurring cost or a source of noise.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --start-interval=2s --retries=3 \
     CMD wget -qO- http://127.0.0.1:8080/actuator/health > /dev/null 2>&1 || exit 1
 
 # MaxRAMPercentage matters: without it the JVM sizes its heap against the

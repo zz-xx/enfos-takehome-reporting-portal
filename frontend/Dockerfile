@@ -39,5 +39,11 @@ EXPOSE 80
 # first, while nginx binds 0.0.0.0:80 and so is IPv4-only. The result is a
 # container that serves every request correctly while reporting itself
 # unhealthy, which is a genuinely confusing way to fail.
-HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
-    CMD wget -qO- http://127.0.0.1/ > /dev/null 2>&1 || exit 1
+#
+# /healthz rather than / — it has `access_log off`, so the probe does not fill
+# `docker compose logs` with a request every few seconds.
+#
+# start-interval polls every 2s while starting so `depends_on: service_healthy`
+# releases promptly, then settles to 30s for the life of the container.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --start-interval=2s --retries=3 \
+    CMD wget -qO- http://127.0.0.1/healthz > /dev/null 2>&1 || exit 1

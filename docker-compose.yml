@@ -16,12 +16,12 @@ services:
       context: ./backend
     image: enfos-reporting-backend:latest
     container_name: enfos-backend
-    # Published even though nginx proxies to it, so a reviewer can open Swagger
-    # UI directly and so a proxy failure is trivial to isolate.
+    # Published even though nginx proxies to it, so Swagger UI can be opened
+    # directly and so a proxy failure is trivial to isolate.
     ports:
       - "8080:8080"
     environment:
-      # Sizes are configuration rather than constants; override to demo a
+      # Sizes are configuration rather than constants; override to run at a
       # different scale without touching code.
       APP_DATA_USERS: 750
       APP_DATA_DEPARTMENTS: 18

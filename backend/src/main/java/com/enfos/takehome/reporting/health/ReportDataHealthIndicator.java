@@ -19,15 +19,15 @@ import java.util.Map;
  * <p>A plain liveness ping answers "is the JVM up", which is not the question an orchestrator or
  * load balancer needs answered before routing traffic. This instance is only useful if its dataset
  * generated successfully and every registered report has rows, so that is what it checks — and it
- * surfaces the row counts as detail, which doubles as a quick sanity check when demoing.
+ * surfaces the row counts as detail.
  *
  * <p>Spring derives the health key from the bean name, so this appears under {@code reportData} in
  * {@code /actuator/health}.
  *
- * <p>Note that in this application the dataset is generated at startup and immutable thereafter, so
- * a failure here would mean the context never came up at all. The check earns its place as the
- * shape a real system needs — where the same endpoint would be verifying a database connection or
- * the freshness of the last ETL run.
+ * <p>In this application the dataset is generated at startup and immutable thereafter, so a failure
+ * here would mean the context never came up at all. The check is written in the shape a data-backed
+ * system needs, where the same endpoint would be verifying a database connection or the freshness
+ * of the last ETL run.
  */
 @Component
 public class ReportDataHealthIndicator implements HealthIndicator {

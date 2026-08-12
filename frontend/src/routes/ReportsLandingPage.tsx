@@ -13,10 +13,10 @@ import { usePrefetchReport, useReports } from '../hooks/useReports';
  * The reporting home.
  *
  * Search is client-side here, deliberately: the report list is a handful of already-fetched items,
- * so a round-trip per keystroke would be theatre. It matches name **and** description, which is a
- * superset of the specification's "by name" and stops three bare names making the feature look
- * pointless. Row-level filtering inside a report is a different problem and is server-side, because
- * the browser only holds the pages it has scrolled to.
+ * so a round-trip per keystroke would be theatre. It matches name **and** description rather than
+ * name alone, so a term like "org" still finds Departments. Row-level filtering inside a report is
+ * a different problem and is server-side, because the browser only holds the pages it has scrolled
+ * to.
  */
 export function ReportsLandingPage() {
   const { data: reports, isPending, isError, error, refetch } = useReports();

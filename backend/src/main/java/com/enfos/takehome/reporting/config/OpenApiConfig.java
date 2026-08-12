@@ -22,9 +22,8 @@ import java.util.stream.Stream;
  * title, version and prose that a generated spec cannot infer. Everything else comes from the
  * {@code @Operation} and {@code @Parameter} annotations on the controller.
  *
- * <p>The payoff is that a reviewer can exercise the whole API from {@code /swagger-ui.html} without
- * curl and without the frontend running — which also makes it a reasonable screenshot for the
- * submission.
+ * <p>The result is that the whole API can be exercised from {@code /swagger-ui.html}, without curl
+ * and without the frontend running.
  */
 @Configuration
 public class OpenApiConfig {
@@ -36,12 +35,12 @@ public class OpenApiConfig {
     public OpenAPI reportingApiDefinition() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Enfos Reporting API")
+                        .title("Enfos Take-Home Reporting API")
                         .version("0.0.1")
                         .description("""
-                                REST API behind the Enfos reporting portal.
+                                REST API behind the Enfos Take-Home reporting portal.
 
-                                Three reports are available — **Users**, **Departments** and \
+                                Three reports are available for **Users**, **Departments** and \
                                 **Projects**. `GET /api/reports` lists them for the landing page; \
                                 `GET /api/reports/{reportId}` returns a page of one report's rows.
 
@@ -50,7 +49,7 @@ public class OpenApiConfig {
                                 Errors are RFC 7807 `application/problem+json`.
 
                                 Data is generated in memory at startup from a fixed seed, so it is \
-                                reproducible across restarts. No database is involved.
+                                reproducible across restarts.
                                 """))
                 .servers(List.of(new Server()
                         .url("/")

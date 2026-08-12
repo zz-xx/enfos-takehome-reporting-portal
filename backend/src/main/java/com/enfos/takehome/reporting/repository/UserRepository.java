@@ -17,10 +17,9 @@ import java.util.stream.Collectors;
  * <p>See {@link DepartmentRepository} for the rationale behind the repository layer and the
  * construction-time indexes.
  *
- * <p>{@link #countByDepartmentId(String)} is what backs the Departments report's required
- * "Employee Count" column. It is pre-aggregated here rather than scanned per row: without the
- * index, rendering all 18 departments would be 18 full passes over 750 users. With it, each row is
- * a map lookup.
+ * <p>{@link #countByDepartmentId(String)} is what backs the Departments report's "Employee Count"
+ * column. It is pre-aggregated here rather than scanned per row: without the index, rendering all
+ * 18 departments would be 18 full passes over 750 users. With it, each row is a map lookup.
  */
 @Repository
 public class UserRepository {

@@ -16,10 +16,10 @@ import java.util.List;
 /**
  * The Departments report — "Org structure".
  *
- * <p>This is the one report whose rows depend on another report's data: both the required
- * "Employee Count" column and the added "Project Count" column are computed from the user and
- * project datasets at request time rather than stored on the department itself. Both repositories
- * pre-aggregate those counts at startup, so each row costs a map lookup rather than a scan.
+ * <p>This is the one report whose rows depend on another report's data: both the "Employee Count"
+ * and "Project Count" columns are computed from the user and project datasets at request time
+ * rather than stored on the department itself. Both repositories pre-aggregate those counts at
+ * startup, so each row costs a map lookup rather than a scan.
  */
 @Component
 @Order(2)

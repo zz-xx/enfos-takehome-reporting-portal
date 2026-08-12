@@ -34,10 +34,9 @@ import java.util.Set;
  *
  * <h2>Determinism</h2>
  * Given the same {@code seed} and the same {@link Clock}, this generator produces byte-identical
- * output on every run and on every machine. That matters for three reasons: tests can assert exact
- * counts, screenshots stay accurate, and a demo recording matches what a reviewer sees. Dates are
- * derived from the injected clock rather than {@code LocalDate.now()} precisely so that tests can
- * pin them.
+ * output on every run and on every machine. That is what lets tests assert exact counts, and what
+ * keeps two instances of the application serving the same figures. Dates are derived from the
+ * injected clock rather than {@code LocalDate.now()} precisely so that tests can pin them.
  *
  * <h2>Why generate rather than ship a fixture file</h2>
  * The three datasets reference each other: a project's owner must be a real user, a user's
@@ -446,7 +445,7 @@ public final class MockDataGenerator {
     }
 
     /**
-     * Asserts every invariant the design document promises.
+     * Asserts every invariant the dataset is documented to hold.
      *
      * <p>A violation means this generator has a bug, so it fails startup loudly rather than
      * serving subtly wrong data — a report that quietly disagrees with itself is worse than one

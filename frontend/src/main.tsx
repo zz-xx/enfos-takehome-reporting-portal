@@ -11,8 +11,7 @@ import './index.css';
  * The retry rule is the interesting one. A 4xx will never succeed on retry — an unknown report id
  * stays unknown, an out-of-range page stays out of range — so retrying wastes time and delays the
  * error the user needs to see. Anything else (a network blip, a 5xx, a backend still starting up)
- * gets two more attempts with a short exponential backoff, which is the resilience behaviour the
- * design document calls for.
+ * gets two more attempts with a short exponential backoff.
  */
 const queryClient = new QueryClient({
   defaultOptions: {

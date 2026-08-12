@@ -23,8 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  * data changes.
  *
  * <p>No Spring context, no mocking framework — the service takes its collaborators through its
- * constructor, so a test can simply hand it what it needs. That is the practical payoff of
- * constructor injection over field injection.
+ * constructor, so a test can simply hand it what it needs.
  */
 class ReportServiceTest {
 
@@ -264,7 +263,7 @@ class ReportServiceTest {
         @Test
         @DisplayName("no matches yields an empty page rather than an error")
         void noMatches() {
-            // This is the path that produces the table view's required empty state.
+            // This is the path that produces the table view's empty state.
             ReportEnvelope<?> page = defaultService().fetchPage("things", "gamma", 0, 10);
 
             assertThat(page.data()).isEmpty();
