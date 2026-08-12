@@ -72,7 +72,11 @@ public class ProjectReport implements ReportDefinition<Project, ProjectRow> {
                 ReportStat.of("Completed", projects.countByStatus(ProjectStatus.COMPLETED), StatTone.NEUTRAL),
                 ReportStat.of("Planning", projects.countByStatus(ProjectStatus.PLANNING), StatTone.INFO),
                 ReportStat.of("On hold", projects.countByStatus(ProjectStatus.ON_HOLD), StatTone.WARNING),
-                ReportStat.of("Cross-functional", crossFunctional, StatTone.INFO));
+                ReportStat.of("Cross-functional", crossFunctional, StatTone.INFO),
+                // Total staffing rows — the size of the join table itself. Belongs to Projects
+                // because it counts people assigned *to projects*, and it is the one figure that
+                // describes the relationship rather than either entity.
+                ReportStat.of("Assignments", memberships.count(), StatTone.NEUTRAL));
     }
 
     @Override

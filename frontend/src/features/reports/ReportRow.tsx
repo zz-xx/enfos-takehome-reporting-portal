@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { ReportStat, ReportSummary } from '../../lib/types';
-import { formatNumber } from '../../lib/format';
+import { formatNumber, formatRelative } from '../../lib/format';
 import { cn, TONE_DOT } from '../../lib/tone';
 import { ReportIcon } from './reportIcons';
 
@@ -59,7 +59,8 @@ export function ReportRow({ report, onPrefetch }: ReportRowProps) {
         <span className="block text-[14px] font-semibold tracking-[-0.005em]">{report.name}</span>
         <span className="mt-px block text-[12.5px] text-muted">{report.description}</span>
         <span className="mt-[5px] block font-mono text-[11.5px] text-faint tabular-nums">
-          {formatNumber(report.rowCount)} rows
+          {formatNumber(report.rowCount)} rows &middot; updated{' '}
+          <span title={report.lastUpdated}>{formatRelative(report.lastUpdated)}</span>
         </span>
       </span>
 

@@ -13,6 +13,8 @@ export const reportKeys = {
   all: ['reports'] as const,
   list: () => [...reportKeys.all, 'list'] as const,
   rows: (reportId: string, query: string) => [...reportKeys.all, 'rows', reportId, query] as const,
+  snapshot: (reportId: string, size: number) =>
+    [...reportKeys.all, 'snapshot', reportId, size] as const,
 };
 
 /** Metadata for every available report — backs the landing page. */
@@ -59,6 +61,28 @@ export function useReportRows<T extends ReportRow>(reportId: string, query: stri
   const total = result.data?.pages[0]?.meta.total ?? 0;
 
   return { ...result, rows, total };
+}
+
+/**
+ * Fetches a whole small report in one request, for charting.
+ *
+ * A chart needs the entire set — the first 50 of 120 projects is a biased sample, not a
+ * distribution. This deliberately uses its own key namespace rather than sharing one with
+ * {@link useReportRows}, so the table's paginated cache is left completely untouched.
+ *
+ * Only appropriate for reports small enough to arrive in a single page; the API caps `size` at 200.
+ *
+ * @param reportId which report to read
+ * @param size     page size, which must exceed the report's row count
+ */
+export function useReportSnapshot<T extends ReportRow>(reportId: string, size: number) {
+  const result = useQuery({
+    queryKey: reportKeys.snapshot(reportId, size),
+    queryFn: ({ signal }) => fetchReportPage<T>(reportId, 0, '', signal, size),
+    staleTime: 60_000,
+  });
+
+  return { ...result, rows: result.data?.data ?? [] };
 }
 
 /**

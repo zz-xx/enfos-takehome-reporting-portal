@@ -5,6 +5,7 @@ import { Skeleton } from '../components/ui/Skeleton';
 import { Button } from '../components/ui/Button';
 import { EmptyState, ErrorState } from '../components/ui/States';
 import { KpiStrip, KpiStripSkeleton } from '../features/reports/KpiStrip';
+import { InsightPanels } from '../features/reports/InsightPanels';
 import { ReportRow } from '../features/reports/ReportRow';
 import { usePrefetchReport, useReports } from '../hooks/useReports';
 
@@ -44,6 +45,10 @@ export function ReportsLandingPage() {
       </div>
 
       {isPending ? <KpiStripSkeleton /> : isError ? null : <KpiStrip reports={reports} />}
+
+      {/* Additive: each panel renders nothing if its own data is unavailable, so browsing reports
+          is never blocked by the insight band. */}
+      {isError ? null : <InsightPanels />}
 
       <Panel className="mt-5">
         <PanelHeader

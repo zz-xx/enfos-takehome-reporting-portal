@@ -88,7 +88,7 @@ const usersConfig: ReportTableConfig<UserRow> = {
   columns: [
     { key: 'name', header: 'Name', width: 19, primary: true, render: (r) => person(r.name), text: (r) => r.name },
     { key: 'userId', header: 'User ID', width: 9, render: (r) => mono(r.userId), text: (r) => r.userId },
-    { key: 'email', header: 'Email', width: 17, priority: 3, render: (r) => dim(r.email), text: (r) => r.email },
+    { key: 'email', header: 'Email', width: 15, priority: 3, render: (r) => dim(r.email), text: (r) => r.email },
     { key: 'role', header: 'Role', width: 15, priority: 2, render: (r) => r.role, text: (r) => r.role },
     { key: 'department', header: 'Department', width: 13, render: (r) => dim(r.department), text: (r) => r.department },
     {
@@ -99,7 +99,9 @@ const usersConfig: ReportTableConfig<UserRow> = {
       text: (r) => humanizeEnum(r.status),
     },
     { key: 'createdDate', header: 'Created', width: 10, priority: 3, render: (r) => date(r.createdDate), text: (r) => formatDate(r.createdDate) },
-    { key: 'projectCount', header: 'Projects', width: 7, priority: 2, align: 'right', render: (r) => count(r.projectCount) },
+    // 9%, not 7%: the uppercase, letter-spaced "Projects" header needs about 68px of content box,
+    // and 7% of the content width left it truncated to "Projec…" as the last column.
+    { key: 'projectCount', header: 'Projects', width: 9, priority: 2, align: 'right', render: (r) => count(r.projectCount) },
   ],
 };
 

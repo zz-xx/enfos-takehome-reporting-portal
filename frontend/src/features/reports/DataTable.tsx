@@ -31,7 +31,7 @@ export function DataTable<T>({ config, rows, onRowClick }: DataTableProps<T>) {
               style={{ width: `${column.width}%` }}
               className={cn(
                 // Sticks below the 52px app bar, so headers stay readable 700 rows deep.
-                'sticky top-[52px] z-20 truncate border-b border-border bg-surface-2',
+                'sticky top-[var(--appbar-h)] z-20 truncate border-b border-border bg-surface-2',
                 'px-3 py-[9px] text-[10.5px] font-semibold tracking-[0.09em] text-faint uppercase',
                 'shadow-[inset_0_-1px_0_var(--border)]',
                 column.align === 'right' ? 'text-right' : 'text-left',
@@ -87,7 +87,7 @@ export function DataTableSkeleton<T>({ config }: { config: ReportTableConfig<T> 
               scope="col"
               style={{ width: `${column.width}%` }}
               className={cn(
-                'sticky top-[52px] z-20 truncate border-b border-border bg-surface-2 px-3 py-[9px]',
+                'sticky top-[var(--appbar-h)] z-20 truncate border-b border-border bg-surface-2 px-3 py-[9px]',
                 'text-[10.5px] font-semibold tracking-[0.09em] text-faint uppercase',
                 column.align === 'right' ? 'text-right' : 'text-left',
                 column.priority ? PRIORITY_CLASS[column.priority] : null,

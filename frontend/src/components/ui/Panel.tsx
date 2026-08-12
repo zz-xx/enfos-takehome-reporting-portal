@@ -1,11 +1,19 @@
 import { cn } from '../../lib/tone';
 
-/** A bordered surface. Every block of content on a page sits in one of these. */
+/**
+ * A bordered surface. Every block of content on a page sits in one of these.
+ *
+ * `overflow-clip`, never `overflow-hidden`. Both clip child backgrounds to the rounded corners, but
+ * `hidden` establishes a *scroll container* — and `position: sticky` anchors to its nearest
+ * scroll-container ancestor rather than the viewport. With `hidden` here, the table's sticky header
+ * silently stops tracking the app bar. `clip` does not create a scroll container, so sticky
+ * descendants keep working.
+ */
 export function Panel({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-[5px] border border-border bg-surface shadow-[var(--shadow-card)]',
+        'overflow-clip rounded-[5px] border border-border bg-surface shadow-[var(--shadow-card)]',
         className,
       )}
     >

@@ -75,8 +75,9 @@ export function fetchReportPage<T>(
   page: number,
   query: string,
   signal?: AbortSignal,
+  size: number = PAGE_SIZE,
 ): Promise<ReportEnvelope<T>> {
-  const params = new URLSearchParams({ page: String(page), size: String(PAGE_SIZE) });
+  const params = new URLSearchParams({ page: String(page), size: String(size) });
   const trimmed = query.trim();
   if (trimmed) {
     params.set('q', trimmed);

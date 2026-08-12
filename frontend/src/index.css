@@ -39,6 +39,11 @@
 
   --track: #e0e7f1;
   --shadow-card: 0 1px 2px rgba(13, 21, 38, 0.05), 0 1px 3px rgba(13, 21, 38, 0.04);
+
+  /* Total height the sticky app bar occupies, *including* its bottom border. Declared once because
+     the table's sticky header offsets by exactly this much; two hard-coded values drift apart, and
+     being off by even the 1px border leaves a sliver of row showing above the table header. */
+  --appbar-h: 60px;
 }
 
 @media (prefers-color-scheme: dark) {

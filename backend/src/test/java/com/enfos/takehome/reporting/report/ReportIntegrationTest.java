@@ -87,10 +87,13 @@ class ReportIntegrationTest {
                 .containsExactly("Locations", "Median size", "Largest");
         assertThat(byId.get("departments").get(2).value()).contains("·");
 
-        // Projects: lifecycle counts plus the figure only the join table can produce.
+        // Projects: lifecycle counts plus the two figures only the join table can produce.
         assertThat(byId.get("projects")).extracting(ReportStat::label)
-                .containsExactly("Active", "Completed", "Planning", "On hold", "Cross-functional");
+                .containsExactly("Active", "Completed", "Planning", "On hold", "Cross-functional",
+                        "Assignments");
         assertThat(Long.parseLong(byId.get("projects").get(4).value())).isPositive();
+        assertThat(Long.parseLong(byId.get("projects").get(5).value()))
+                .isEqualTo(memberships.count());
     }
 
     @Test
