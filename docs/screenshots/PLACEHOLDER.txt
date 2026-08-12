@@ -1,7 +1,0 @@
-Screenshots referenced by the root README.
-
-Expected files:
-  landing-light.png   landing page, light theme, full width
-  table-light.png     Users report, scrolled so the sticky header is engaged
-  landing-dark.png    landing page, dark theme
-  mobile-cards.png    a report below 768px, showing the card transform
