@@ -124,7 +124,9 @@
     'Liberation Mono', monospace;
 
   --radius-card: 5px;
-  --shadow-card: var(--shadow-card);
+  /* --shadow-card is deliberately NOT mapped here. `@theme` emits its entries into :root, so
+     `--shadow-card: var(--shadow-card)` would overwrite the real definition with a reference to
+     itself. It is consumed as an arbitrary value, `shadow-[var(--shadow-card)]`, instead. */
 }
 
 /* ------------------------------- base ------------------------------------ */
