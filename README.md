@@ -9,8 +9,8 @@ An internal reporting portal to browse the available reports, open one, and expl
 The only prerequisite is **Docker Desktop**.
 
 ```bash
-git clone <repository-url>
-cd enfos-reporting-portal
+git clone https://github.com/zz-xx/enfos-takehome-reporting-portal
+cd enfos-takehome-reporting-portal
 docker compose up --build
 ```
 
