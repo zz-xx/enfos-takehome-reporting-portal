@@ -2,6 +2,7 @@ package com.enfos.takehome.reporting.repository;
 
 import com.enfos.takehome.reporting.data.SeedData;
 import com.enfos.takehome.reporting.domain.User;
+import com.enfos.takehome.reporting.domain.UserStatus;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -27,6 +28,7 @@ public class UserRepository {
     private final List<User> users;
     private final Map<String, User> byId;
     private final Map<String, Integer> countByDepartmentId;
+    private final Map<UserStatus, Integer> countByStatus;
 
     public UserRepository(SeedData seedData) {
         this.users = seedData.users();
@@ -34,6 +36,9 @@ public class UserRepository {
                 .collect(Collectors.toUnmodifiableMap(User::userId, Function.identity()));
         this.countByDepartmentId = users.stream().collect(Collectors.collectingAndThen(
                 Collectors.groupingBy(User::departmentId, Collectors.summingInt(u -> 1)),
+                Map::copyOf));
+        this.countByStatus = users.stream().collect(Collectors.collectingAndThen(
+                Collectors.groupingBy(User::status, Collectors.summingInt(u -> 1)),
                 Map::copyOf));
     }
 
@@ -74,6 +79,19 @@ public class UserRepository {
      */
     public int countByDepartmentId(String departmentId) {
         return countByDepartmentId.getOrDefault(departmentId, 0);
+    }
+
+    /**
+     * Number of users in a given employment status.
+     *
+     * <p>Pre-aggregated at construction, like the per-department counts, so the landing page's
+     * headline figures cost a map lookup rather than a scan on every request.
+     *
+     * @param status the status to count
+     * @return how many users hold it, possibly zero
+     */
+    public int countByStatus(UserStatus status) {
+        return countByStatus.getOrDefault(status, 0);
     }
 
     /**

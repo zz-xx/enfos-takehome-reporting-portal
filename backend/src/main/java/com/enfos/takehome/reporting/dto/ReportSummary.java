@@ -1,6 +1,7 @@
 package com.enfos.takehome.reporting.dto;
 
 import java.time.Instant;
+import java.util.List;
 
 /**
  * Landing-page metadata for one report — what the report picker renders as a card.
@@ -17,11 +18,17 @@ import java.time.Instant;
  * @param lastUpdated when the underlying data was last refreshed. Here that is the moment the mock
  *                    dataset was generated at startup; in a system backed by real data it would be
  *                    the last successful ETL run
+ * @param stats       headline figures the report chose to surface; may be empty
  */
 public record ReportSummary(
         String id,
         String name,
         String description,
         int rowCount,
-        Instant lastUpdated) {
+        Instant lastUpdated,
+        List<ReportStat> stats) {
+
+    public ReportSummary {
+        stats = List.copyOf(stats);
+    }
 }

@@ -3,6 +3,7 @@ package com.enfos.takehome.reporting.report;
 import com.enfos.takehome.reporting.dto.DepartmentRow;
 import com.enfos.takehome.reporting.dto.ProjectRow;
 import com.enfos.takehome.reporting.dto.ReportEnvelope;
+import com.enfos.takehome.reporting.dto.ReportStat;
 import com.enfos.takehome.reporting.dto.ReportSummary;
 import com.enfos.takehome.reporting.dto.UserRow;
 import com.enfos.takehome.reporting.health.ReportDataHealthIndicator;
@@ -65,6 +66,41 @@ class ReportIntegrationTest {
                 .containsExactly("People in the system", "Org structure", "Active & past work");
         assertThat(summaries).extracting(ReportSummary::rowCount)
                 .containsExactly(750, 18, 120);
+    }
+
+    @Test
+    @DisplayName("each report supplies its own landing-page figures")
+    void reportsSupplyTheirOwnStats() {
+        var byId = reportService.listReports().stream()
+                .collect(java.util.stream.Collectors.toMap(ReportSummary::id, ReportSummary::stats));
+
+        // Users: the four statuses partition the report, so they sum to the row count and the
+        // landing page can render them as a proportion.
+        List<ReportStat> users = byId.get("users");
+        assertThat(users).extracting(ReportStat::label)
+                .containsExactly("Active", "On leave", "Pending", "Inactive");
+        assertThat(users.stream().mapToLong(s -> Long.parseLong(s.value())).sum()).isEqualTo(750);
+
+        // Departments has no status dimension at all, which is exactly why stats() is a free-form
+        // list rather than a fixed set of fields.
+        assertThat(byId.get("departments")).extracting(ReportStat::label)
+                .containsExactly("Locations", "Median size", "Largest");
+        assertThat(byId.get("departments").get(2).value()).contains("·");
+
+        // Projects: lifecycle counts plus the figure only the join table can produce.
+        assertThat(byId.get("projects")).extracting(ReportStat::label)
+                .containsExactly("Active", "Completed", "Planning", "On hold", "Cross-functional");
+        assertThat(Long.parseLong(byId.get("projects").get(4).value())).isPositive();
+    }
+
+    @Test
+    @DisplayName("the first page of Users spans many departments")
+    void firstPageIsNotOneDepartment() {
+        List<UserRow> firstPage = ((List<UserRow>) (List<?>)
+                reportService.fetchPage("users", null, 0, 50).data());
+
+        assertThat(firstPage.stream().map(UserRow::department).distinct().count())
+                .isGreaterThan(8);
     }
 
     @Test

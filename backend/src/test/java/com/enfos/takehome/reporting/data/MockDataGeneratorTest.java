@@ -183,6 +183,24 @@ class MockDataGeneratorTest {
     }
 
     @Test
+    @DisplayName("departments are interleaved across the user list, and ids stay sequential")
+    void departmentsAreInterleaved() {
+        // Generating department by department would put all 143 Engineering people at
+        // USR-0001..USR-0143, so the first page of the Users report would show one department
+        // repeated and the column would look hard-coded.
+        SeedData data = generate();
+
+        long distinctInFirstPage = data.users().subList(0, 50).stream()
+                .map(User::departmentId)
+                .distinct()
+                .count();
+        assertThat(distinctInFirstPage).isGreaterThan(8);
+
+        assertThat(data.users().get(0).userId()).isEqualTo("USR-0001");
+        assertThat(data.users().get(749).userId()).isEqualTo("USR-0750");
+    }
+
+    @Test
     @DisplayName("projects draw members from beyond their lead department")
     void projectsAreCrossFunctional() {
         // Backs the derived project-to-department many-to-many: if every team were drawn purely

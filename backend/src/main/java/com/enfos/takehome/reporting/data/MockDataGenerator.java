@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -164,37 +165,55 @@ public final class MockDataGenerator {
         return counts;
     }
 
+    /** A department assignment waiting for a user to be generated into it. */
+    private record Slot(Department department, List<String> roles) {}
+
+    /**
+     * Creates the users, interleaved across departments.
+     *
+     * <p>The obvious implementation — loop the departments, generate each one's people — produces
+     * ids in department blocks: {@code USR-0001} through {@code USR-0143} would all be Engineering.
+     * The data would be correct, but the first page of the Users report would show a single
+     * department repeated 50 times, and the column would look hard-coded rather than real.
+     *
+     * <p>So the assignments are built first, shuffled, and only then turned into users. Ids stay
+     * strictly sequential while departments vary from the first row. The shuffle draws from the
+     * same seeded {@link Random}, so the result is still reproducible.
+     */
     private List<User> buildUsers(List<Department> departments,
                                   int[] headcount,
                                   Map<String, List<User>> usersByDepartment) {
-        List<User> users = new ArrayList<>();
+        List<Slot> slots = new ArrayList<>();
+        for (int d = 0; d < departments.size(); d++) {
+            Slot slot = new Slot(departments.get(d), SeedCatalog.DEPARTMENTS.get(d).roles());
+            for (int n = 0; n < headcount[d]; n++) {
+                slots.add(slot);
+            }
+            usersByDepartment.put(departments.get(d).departmentId(), new ArrayList<>(headcount[d]));
+        }
+        Collections.shuffle(slots, random);
+
+        List<User> users = new ArrayList<>(slots.size());
         Set<String> usedEmails = new HashSet<>();
         LocalDate today = LocalDate.now(clock);
         int sequence = 1;
 
-        for (int d = 0; d < departments.size(); d++) {
-            Department department = departments.get(d);
-            List<String> roles = SeedCatalog.DEPARTMENTS.get(d).roles();
-            List<User> departmentUsers = new ArrayList<>(headcount[d]);
+        for (Slot slot : slots) {
+            String first = pick(SeedCatalog.FIRST_NAMES);
+            String last = pick(SeedCatalog.LAST_NAMES);
+            UserStatus status = randomUserStatus();
 
-            for (int n = 0; n < headcount[d]; n++) {
-                String first = pick(SeedCatalog.FIRST_NAMES);
-                String last = pick(SeedCatalog.LAST_NAMES);
-                UserStatus status = randomUserStatus();
+            User user = new User(
+                    "USR-%04d".formatted(sequence++),
+                    first + " " + last,
+                    uniqueEmail(first, last, usedEmails),
+                    pick(slot.roles()),
+                    status,
+                    randomCreatedDate(today, status),
+                    slot.department().departmentId());
 
-                User user = new User(
-                        "USR-%04d".formatted(sequence++),
-                        first + " " + last,
-                        uniqueEmail(first, last, usedEmails),
-                        pick(roles),
-                        status,
-                        randomCreatedDate(today, status),
-                        department.departmentId());
-
-                departmentUsers.add(user);
-                users.add(user);
-            }
-            usersByDepartment.put(department.departmentId(), departmentUsers);
+            users.add(user);
+            usersByDepartment.get(slot.department().departmentId()).add(user);
         }
         return users;
     }

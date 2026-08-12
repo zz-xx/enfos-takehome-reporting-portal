@@ -1,5 +1,7 @@
 package com.enfos.takehome.reporting.report;
 
+import com.enfos.takehome.reporting.dto.ReportStat;
+
 import java.util.List;
 
 /**
@@ -41,6 +43,23 @@ public interface ReportDefinition<T, R> {
      * @return a one-line description shown beneath the title
      */
     String description();
+
+    /**
+     * Headline figures for this report's landing-page card.
+     *
+     * <p>Optional by design — a new report is useful the moment it can list its rows, and should
+     * not be forced to invent statistics to compile. Reports that have something worth saying
+     * override this; the rest inherit an empty list.
+     *
+     * <p>Each report chooses its own figures, which is what lets the registry stay uniform across
+     * reports with completely different shapes: Users describes itself by employment status,
+     * Departments by locations and headcount.
+     *
+     * @return zero or more figures, in display order
+     */
+    default List<ReportStat> stats() {
+        return List.of();
+    }
 
     /**
      * All rows of this report, unfiltered and unpaginated.

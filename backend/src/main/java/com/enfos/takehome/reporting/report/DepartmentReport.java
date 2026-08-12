@@ -2,12 +2,15 @@ package com.enfos.takehome.reporting.report;
 
 import com.enfos.takehome.reporting.domain.Department;
 import com.enfos.takehome.reporting.dto.DepartmentRow;
+import com.enfos.takehome.reporting.dto.ReportStat;
+import com.enfos.takehome.reporting.dto.StatTone;
 import com.enfos.takehome.reporting.repository.DepartmentRepository;
 import com.enfos.takehome.reporting.repository.ProjectRepository;
 import com.enfos.takehome.reporting.repository.UserRepository;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -47,6 +50,40 @@ public class DepartmentReport implements ReportDefinition<Department, Department
     @Override
     public String description() {
         return "Org structure";
+    }
+
+    /**
+     * Departments have no status dimension, so this report describes itself by shape instead —
+     * geographic spread and the distribution of headcount.
+     *
+     * <p>This asymmetry is exactly why {@code stats()} returns a free-form list rather than a
+     * fixed set of fields: a status breakdown would have been meaningless here.
+     */
+    @Override
+    public List<ReportStat> stats() {
+        List<Department> all = departments.findAll();
+        if (all.isEmpty()) {
+            return List.of();
+        }
+
+        long locations = all.stream().map(Department::location).distinct().count();
+
+        int[] headcounts = all.stream()
+                .mapToInt(department -> users.countByDepartmentId(department.departmentId()))
+                .sorted()
+                .toArray();
+        int median = headcounts[headcounts.length / 2];
+
+        Department largest = all.stream()
+                .max(Comparator.comparingInt(d -> users.countByDepartmentId(d.departmentId())))
+                .orElseThrow();
+
+        return List.of(
+                ReportStat.of("Locations", locations, StatTone.INFO),
+                ReportStat.of("Median size", median, StatTone.NEUTRAL),
+                new ReportStat("Largest",
+                        "%s · %d".formatted(largest.name(), users.countByDepartmentId(largest.departmentId())),
+                        StatTone.GOOD));
     }
 
     @Override

@@ -1,6 +1,9 @@
 package com.enfos.takehome.reporting.report;
 
 import com.enfos.takehome.reporting.domain.User;
+import com.enfos.takehome.reporting.domain.UserStatus;
+import com.enfos.takehome.reporting.dto.ReportStat;
+import com.enfos.takehome.reporting.dto.StatTone;
 import com.enfos.takehome.reporting.dto.UserRow;
 import com.enfos.takehome.reporting.repository.DepartmentRepository;
 import com.enfos.takehome.reporting.repository.ProjectMemberRepository;
@@ -46,6 +49,19 @@ public class UserReport implements ReportDefinition<User, UserRow> {
     @Override
     public String description() {
         return "People in the system";
+    }
+
+    /**
+     * Employment status breakdown — a partition of the whole report, so the four figures sum to
+     * the row count and the landing page can render them as a proportion.
+     */
+    @Override
+    public List<ReportStat> stats() {
+        return List.of(
+                ReportStat.of("Active", users.countByStatus(UserStatus.ACTIVE), StatTone.GOOD),
+                ReportStat.of("On leave", users.countByStatus(UserStatus.ON_LEAVE), StatTone.WARNING),
+                ReportStat.of("Pending", users.countByStatus(UserStatus.PENDING), StatTone.INFO),
+                ReportStat.of("Inactive", users.countByStatus(UserStatus.INACTIVE), StatTone.NEUTRAL));
     }
 
     @Override

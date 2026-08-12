@@ -2,6 +2,7 @@ package com.enfos.takehome.reporting.repository;
 
 import com.enfos.takehome.reporting.data.SeedData;
 import com.enfos.takehome.reporting.domain.Project;
+import com.enfos.takehome.reporting.domain.ProjectStatus;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -22,6 +23,7 @@ public class ProjectRepository {
     private final List<Project> projects;
     private final Map<String, Project> byId;
     private final Map<String, Integer> countByDepartmentId;
+    private final Map<ProjectStatus, Integer> countByStatus;
 
     public ProjectRepository(SeedData seedData) {
         this.projects = seedData.projects();
@@ -29,6 +31,9 @@ public class ProjectRepository {
                 .collect(Collectors.toUnmodifiableMap(Project::projectId, Function.identity()));
         this.countByDepartmentId = projects.stream().collect(Collectors.collectingAndThen(
                 Collectors.groupingBy(Project::departmentId, Collectors.summingInt(p -> 1)),
+                Map::copyOf));
+        this.countByStatus = projects.stream().collect(Collectors.collectingAndThen(
+                Collectors.groupingBy(Project::status, Collectors.summingInt(p -> 1)),
                 Map::copyOf));
     }
 
@@ -55,6 +60,16 @@ public class ProjectRepository {
      */
     public int countByDepartmentId(String departmentId) {
         return countByDepartmentId.getOrDefault(departmentId, 0);
+    }
+
+    /**
+     * Number of projects in a given lifecycle status.
+     *
+     * @param status the status to count
+     * @return how many projects hold it, possibly zero
+     */
+    public int countByStatus(ProjectStatus status) {
+        return countByStatus.getOrDefault(status, 0);
     }
 
     /**

@@ -72,7 +72,8 @@ public class ReportService {
                         definition.name(),
                         definition.description(),
                         definition.rows().size(),
-                        lastUpdated))
+                        lastUpdated,
+                        definition.stats()))
                 .toList();
     }
 

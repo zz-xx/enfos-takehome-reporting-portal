@@ -2,7 +2,9 @@ package com.enfos.takehome.reporting.web;
 
 import com.enfos.takehome.reporting.dto.PageMeta;
 import com.enfos.takehome.reporting.dto.ReportEnvelope;
+import com.enfos.takehome.reporting.dto.ReportStat;
 import com.enfos.takehome.reporting.dto.ReportSummary;
+import com.enfos.takehome.reporting.dto.StatTone;
 import com.enfos.takehome.reporting.exception.ReportNotFoundException;
 import com.enfos.takehome.reporting.service.ReportService;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -65,9 +67,13 @@ class ReportControllerTest {
     @DisplayName("GET /api/reports returns the report list in an envelope")
     void listsReports() throws Exception {
         doReturn(List.of(
-                new ReportSummary("users", "Users", "People in the system", 750, Instant.EPOCH),
-                new ReportSummary("departments", "Departments", "Org structure", 18, Instant.EPOCH),
-                new ReportSummary("projects", "Projects", "Active & past work", 120, Instant.EPOCH)))
+                new ReportSummary("users", "Users", "People in the system", 750, Instant.EPOCH,
+                        List.of(ReportStat.of("Active", 603, StatTone.GOOD),
+                                ReportStat.of("On leave", 54, StatTone.WARNING))),
+                new ReportSummary("departments", "Departments", "Org structure", 18, Instant.EPOCH,
+                        List.of(new ReportStat("Largest", "Engineering · 143", StatTone.GOOD))),
+                new ReportSummary("projects", "Projects", "Active & past work", 120, Instant.EPOCH,
+                        List.of())))
                 .when(reportService).listReports();
 
         mockMvc.perform(get("/api/reports"))
@@ -76,6 +82,14 @@ class ReportControllerTest {
                 .andExpect(jsonPath("$.data[0].id").value("users"))
                 .andExpect(jsonPath("$.data[0].description").value("People in the system"))
                 .andExpect(jsonPath("$.data[0].rowCount").value(750))
+                .andExpect(jsonPath("$.data[0].stats.length()").value(2))
+                .andExpect(jsonPath("$.data[0].stats[0].label").value("Active"))
+                .andExpect(jsonPath("$.data[0].stats[0].value").value("603"))
+                .andExpect(jsonPath("$.data[0].stats[0].tone").value("GOOD"))
+                // A composite figure travels as a string, so it needs no extra field
+                .andExpect(jsonPath("$.data[1].stats[0].value").value("Engineering · 143"))
+                // Stats are optional; a report with none still serialises cleanly
+                .andExpect(jsonPath("$.data[2].stats.length()").value(0))
                 .andExpect(jsonPath("$.meta.total").value(3));
     }
 

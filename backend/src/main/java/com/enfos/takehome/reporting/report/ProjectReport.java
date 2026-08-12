@@ -2,8 +2,11 @@ package com.enfos.takehome.reporting.report;
 
 import com.enfos.takehome.reporting.domain.Project;
 import com.enfos.takehome.reporting.domain.ProjectMember;
+import com.enfos.takehome.reporting.domain.ProjectStatus;
 import com.enfos.takehome.reporting.domain.User;
 import com.enfos.takehome.reporting.dto.ProjectRow;
+import com.enfos.takehome.reporting.dto.ReportStat;
+import com.enfos.takehome.reporting.dto.StatTone;
 import com.enfos.takehome.reporting.repository.DepartmentRepository;
 import com.enfos.takehome.reporting.repository.ProjectMemberRepository;
 import com.enfos.takehome.reporting.repository.ProjectRepository;
@@ -51,6 +54,25 @@ public class ProjectReport implements ReportDefinition<Project, ProjectRow> {
     @Override
     public String description() {
         return "Active & past work";
+    }
+
+    /**
+     * Lifecycle breakdown, plus the one figure that only exists because of the join table: how much
+     * work is staffed across more than one department.
+     */
+    @Override
+    public List<ReportStat> stats() {
+        long crossFunctional = projects.findAll().stream()
+                .filter(project ->
+                        countDistinctDepartments(memberships.findByProjectId(project.projectId())) > 1)
+                .count();
+
+        return List.of(
+                ReportStat.of("Active", projects.countByStatus(ProjectStatus.ACTIVE), StatTone.GOOD),
+                ReportStat.of("Completed", projects.countByStatus(ProjectStatus.COMPLETED), StatTone.NEUTRAL),
+                ReportStat.of("Planning", projects.countByStatus(ProjectStatus.PLANNING), StatTone.INFO),
+                ReportStat.of("On hold", projects.countByStatus(ProjectStatus.ON_HOLD), StatTone.WARNING),
+                ReportStat.of("Cross-functional", crossFunctional, StatTone.INFO));
     }
 
     @Override
